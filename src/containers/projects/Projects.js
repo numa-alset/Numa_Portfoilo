@@ -3,6 +3,7 @@ import "./Project.scss";
 import Button from "../../components/button/Button";
 import {openSource, socialMediaLinks} from "../../portfolio";
 import StyleContext from "../../contexts/StyleContext";
+import {usePortfolio} from "../../contexts/LanguageContext";
 import Loading from "../../containers/loading/Loading";
 import {fetchGitHubRepos} from "../../utils";
 export default function Projects() {
@@ -13,6 +14,7 @@ export default function Projects() {
   const [repo, setrepo] = useState([]);
   // todo: remove useContex because is not supported
   const {isDark} = useContext(StyleContext);
+  const {ui} = usePortfolio();
 
   useEffect(() => {
     fetchGitHubRepos(openSource.githubUsername)
@@ -25,7 +27,7 @@ export default function Projects() {
     return (
       <Suspense fallback={renderLoader()}>
         <div className="main" id="opensource">
-          <h1 className="project-title">Open Source Projects</h1>
+          <h1 className="project-title">{ui.headings.openSource}</h1>
           <div className="repo-cards-div-main">
             {repo.map((v, i) => {
               return (
@@ -34,7 +36,7 @@ export default function Projects() {
             })}
           </div>
           <Button
-            text={"More Projects"}
+            text={ui.buttons.moreProjects}
             className="project-button"
             href={socialMediaLinks.github}
             newTab={true}

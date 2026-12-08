@@ -1,19 +1,22 @@
 import React, {useContext} from "react";
 import "./WorkExperience.scss";
 import ExperienceCard from "../../components/experienceCard/ExperienceCard";
-import {workExperiences} from "../../portfolio";
 import {Fade} from "react-reveal";
 import StyleContext from "../../contexts/StyleContext";
+import {usePortfolio} from "../../contexts/LanguageContext";
 
 export default function WorkExperience() {
   const {isDark} = useContext(StyleContext);
+  const {workExperiences, ui} = usePortfolio();
   if (workExperiences.display) {
     return (
       <div id="experience">
         <Fade bottom duration={1000} distance="20px" fraction={0}>
           <div className="experience-container" id="workExperience">
             <div>
-              <h1 className="experience-heading">Work Experiences</h1>
+              <h1 className="experience-heading">
+                {ui.headings.experience}
+              </h1>
               <div className="experience-cards-div">
                 {workExperiences.experience.map((card, i) => {
                   return (
