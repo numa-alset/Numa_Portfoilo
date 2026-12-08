@@ -39,8 +39,8 @@ const ui = {
     contact: "Kontakt"
   },
   buttons: {
-    contactMe: "Kontakt aufnehmen",
-    resume: "Lebenslauf ansehen",
+    contactMe: "Kontakt",
+    resume: "Lebenslauf",
     moreProjects: "Weitere Projekte",
     goToTop: "Nach oben"
   },
