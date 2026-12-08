@@ -2,16 +2,19 @@ import React, {useContext} from "react";
 import Headroom from "react-headroom";
 import "./Header.scss";
 import ToggleSwitch from "../ToggleSwitch/ToggleSwitch";
+import LanguageSwitch from "../languageSwitch/LanguageSwitch";
 import StyleContext from "../../contexts/StyleContext";
-import {
-  greeting,
-  workExperiences,
-  skillsSection,
-  achievementSection
-} from "../../portfolio";
+import {usePortfolio} from "../../contexts/LanguageContext";
 
 function Header() {
   const {isDark} = useContext(StyleContext);
+  const {
+    greeting,
+    workExperiences,
+    skillsSection,
+    achievementSection,
+    ui
+  } = usePortfolio();
   const viewExperience = workExperiences.display;
   const viewSkills = skillsSection.display;
   const viewAchievement = achievementSection.display;
@@ -36,23 +39,28 @@ function Header() {
         <ul className={isDark ? "dark-menu menu" : "menu"}>
           {viewSkills && (
             <li>
-              <a href="#skills">Skills</a>
+              <a href="#skills">{ui.nav.skills}</a>
             </li>
           )}
           {viewExperience && (
             <li>
-              <a href="#experience">Work Experiences</a>
+              <a href="#experience">{ui.nav.experience}</a>
             </li>
           )}
   
           {viewAchievement && (
             <li>
-              <a href="#achievements">Achievements</a>
+              <a href="#achievements">{ui.nav.achievements}</a>
             </li>
           )}
 
           <li>
-            <a href="#contact">Contact Me</a>
+            <a href="#contact">{ui.nav.contact}</a>
+          </li>
+          <li>
+            <span className="header-control">
+              <LanguageSwitch isDark={isDark} />
+            </span>
           </li>
           <li>
             {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}

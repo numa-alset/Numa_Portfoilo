@@ -627,7 +627,38 @@ const contactInfo = {
 
 const isHireable = false; 
 
+// UI labels (navigation, buttons, section headings)
+// German versions live in portfolio.de.js
+const ui = {
+  languageName: "English",
+  switchLanguageLabel: "Auf Deutsch wechseln",
+  nav: {
+    skills: "Skills",
+    experience: "Work Experiences",
+    achievements: "Achievements",
+    contact: "Contact Me"
+  },
+  buttons: {
+    contactMe: "Contact me",
+    resume: "See my resume",
+    moreProjects: "More Projects",
+    goToTop: "Go to top"
+  },
+  headings: {
+    expertise: "Expertise & Workflow",
+    education: "Education",
+    experience: "Work Experiences",
+    openSource: "Open Source Projects",
+    reachOut: "Reach Out to me!"
+  },
+  openForOpportunities: "Open for opportunities",
+  yes: "Yes",
+  no: "No",
+  footer: "To a better future ❤️ "
+};
+
 export {
+  ui,
   illustration,
   greeting,
   socialMediaLinks,

@@ -1,0 +1,45 @@
+@import "../../_globalColor";
+
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid $toggleSwitchSliderBG;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: $textColor;
+
+  &.dark-mode {
+    color: $textColorDark;
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $buttonHover;
+    outline-offset: 2px;
+  }
+}
+
+.lang-option {
+  padding: 5px 9px;
+  border-radius: 999px;
+  opacity: 0.6;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+
+  &.active {
+    background-color: $buttonColor;
+    color: $textColorDark;
+    opacity: 1;
+  }
+}
+
+.language-switch:hover .lang-option:not(.active) {
+  opacity: 0.9;
+}
